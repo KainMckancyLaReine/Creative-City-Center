@@ -43,15 +43,38 @@
 
   <section class="programma-overview">
     <div class="container">
-      <div class="programma-tabs">
-        <button class="tab-button active" data-tab="all">Alles</button>
-        <button class="tab-button" data-tab="trajecten">Trajecten</button>
-        <button class="tab-button" data-tab="workshops">Workshops</button>
-        <button class="tab-button" data-tab="events">Events</button>
+      <div class="programma-filters">
+        <div class="filter-group">
+          <label for="type-filter">Type:</label>
+          <select id="type-filter" class="filter-select">
+            <option value="all">Alles weergeven</option>
+            <option value="trajecten">Trajecten</option>
+            <option value="workshops">Workshops</option>
+            <option value="events">Events</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="duration-filter">Duur:</label>
+          <select id="duration-filter" class="filter-select">
+            <option value="all">Alle duur</option>
+            <option value="short">Kort (1 dag)</option>
+            <option value="medium">Medium (2-4 weken)</option>
+            <option value="long">Lang (8+ weken)</option>
+          </select>
+        </div>
+
+        <div class="filter-group search-group">
+          <label for="search-filter">Zoeken:</label>
+          <input type="text" id="search-filter" placeholder="Titel, beschrijving...">
+        </div>
       </div>
 
       <div class="programma-items">
-        <div class="programma-item trajecten" id="odft">
+        <div class="programma-item trajecten"
+             data-duration="long"
+             data-category="talentontwikkeling"
+             data-search="odft traject talentontwikkeling muziek producers performers">
           <div class="item-image">
             <img src="images/odft-program.jpg" alt="ODFT Traject">
           </div>
@@ -74,7 +97,10 @@
           </div>
         </div>
 
-        <div class="programma-item workshops">
+        <div class="programma-item workshops"
+             data-duration="short"
+             data-category="muziekproductie"
+             data-search="muziekproductie masterclass ableton live beginners workshop">
           <div class="item-image">
             <img src="images/workshop-music.jpg" alt="Muziekproductie Workshop">
           </div>
@@ -97,7 +123,10 @@
           </div>
         </div>
 
-        <div class="programma-item events">
+        <div class="programma-item events"
+             data-duration="short"
+             data-category="showcase"
+             data-search="ccc showcase event podium netwerken muziek">
           <div class="item-image">
             <img src="images/showcase-event.jpg" alt="CCC Showcase">
           </div>
@@ -120,7 +149,10 @@
           </div>
         </div>
 
-        <div class="programma-item workshops">
+        <div class="programma-item workshops"
+             data-duration="medium"
+             data-category="branding"
+             data-search="personal branding workshop social media artiesten creatieven">
           <div class="item-image">
             <img src="images/branding-workshop.jpg" alt="Branding Workshop">
           </div>
@@ -143,7 +175,10 @@
           </div>
         </div>
 
-        <div class="programma-item trajecten">
+        <div class="programma-item trajecten"
+             data-duration="long"
+             data-category="songwriting"
+             data-search="schrijverskamp songwriting traject ep opnemen muziek">
           <div class="item-image">
             <img src="images/schrijverskamp.jpg" alt="Schrijverskamp">
           </div>
@@ -165,6 +200,11 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="no-results" style="display: none;">
+        <p>Geen programma's gevonden die aan je zoekcriteria voldoen.</p>
+        <button id="reset-filters" class="cta-button small">Filters resetten</button>
       </div>
     </div>
   </section>
