@@ -761,3 +761,9 @@ footer {
         height: 35px;
     }
 }
+
+@keyframes neonPulseBlue {
+    0% { box-shadow: 0 0 10px rgba(7, 28, 234, 0.3); }
+    100% { box-shadow: 0 0 20px rgba(7, 28, 234, 0.7); }
+}
+/* Vergelijkbare animaties voor red en yellow */

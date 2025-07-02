@@ -1,144 +1,59 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // 1. Mobile menu toggle (jouw originele code)
+    // 1. Mobile menu toggle
     const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
     const navLinks = document.querySelector('.nav-links');
+    if (mobileMenuToggle && navLinks) {
+        mobileMenuToggle.addEventListener('click', function() {
+            this.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+    }
 
-    mobileMenuToggle.addEventListener('click', function() {
-        this.classList.toggle('active');
-        navLinks.classList.toggle('active');
-    });
-
-    // 2. Smooth scrolling for anchor links (jouw originele code)
+    // 2. Smooth scrolling for anchor links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
             e.preventDefault();
-
             const targetId = this.getAttribute('href');
             if (targetId === '#') return;
-
             const targetElement = document.querySelector(targetId);
             if (targetElement) {
-                targetElement.scrollIntoView({
-                    behavior: 'smooth'
-                });
+                targetElement.scrollIntoView({ behavior: 'smooth' });
             }
         });
     });
 
-    // 3. Header scroll effect (jouw originele code)
+    // 3. Header scroll effect
     const header = document.querySelector('header');
-    window.addEventListener('scroll', function() {
-        if (window.scrollY > 50) {
-            header.classList.add('scrolled');
-        } else {
-            header.classList.remove('scrolled');
-        }
-    });
+    if (header) {
+        window.addEventListener('scroll', function() {
+            header.classList.toggle('scrolled', window.scrollY > 50);
+        });
+    }
 
-    // 4. NIEUWE: Geavanceerde programma filters
-    const typeFilter = document.getElementById('type-filter');
-    const durationFilter = document.getElementById('duration-filter');
-    const searchFilter = document.getElementById('search-filter');
-    const resetFiltersBtn = document.getElementById('reset-filters');
-    const noResultsMessage = document.querySelector('.no-results');
+    // 4. Programma filters en effecten
     const programItems = document.querySelectorAll('.programma-item');
-
-    // Filter functie
-    function filterPrograms() {
-        const typeValue = typeFilter ? typeFilter.value : 'all';
-        const durationValue = durationFilter ? durationFilter.value : 'all';
-        const searchValue = searchFilter ? searchFilter.value.toLowerCase() : '';
-
-        let visibleItems = 0;
-
-        programItems.forEach(item => {
-            const itemType = item.classList.contains('trajecten') ? 'trajecten' :
-                item.classList.contains('workshops') ? 'workshops' : 'events';
-            const itemDuration = item.getAttribute('data-duration') || '';
-            const itemSearchText = item.getAttribute('data-search') ? item.getAttribute('data-search').toLowerCase() :
-                item.textContent.toLowerCase();
-
-            const typeMatch = typeValue === 'all' || itemType === typeValue;
-            const durationMatch = durationValue === 'all' || itemDuration === durationValue;
-            const searchMatch = itemSearchText.includes(searchValue) ||
-                item.textContent.toLowerCase().includes(searchValue);
-
-            if (typeMatch && durationMatch && searchMatch) {
-                item.style.display = 'flex';
-                visibleItems++;
-            } else {
-                item.style.display = 'none';
-            }
-        });
-
-        // Toon "geen resultaten" bericht indien nodig
-        if (noResultsMessage) {
-            if (visibleItems === 0) {
-                noResultsMessage.style.display = 'block';
-            } else {
-                noResultsMessage.style.display = 'none';
-            }
-        }
+    if (programItems.length > 0) {
+        initProgramFilters();
+        initNeonHoverEffects();
+        initScrollAnimations();
     }
 
-    // Event listeners voor filters
-    if (typeFilter) typeFilter.addEventListener('change', filterPrograms);
-    if (durationFilter) durationFilter.addEventListener('change', filterPrograms);
-    if (searchFilter) searchFilter.addEventListener('input', filterPrograms);
-
-    // Reset filters
-    if (resetFiltersBtn) {
-        resetFiltersBtn.addEventListener('click', function() {
-            if (typeFilter) typeFilter.value = 'all';
-            if (durationFilter) durationFilter.value = 'all';
-            if (searchFilter) searchFilter.value = '';
-            filterPrograms();
-        });
-    }
-
-    // 5. NIEUWE: Neon hover effecten voor programma items
-    programItems.forEach(item => {
-        item.addEventListener('mouseenter', function() {
-            if (this.classList.contains('trajecten')) {
-                this.style.boxShadow = '0 0 15px rgba(7, 28, 234, 0.7)';
-            } else if (this.classList.contains('workshops')) {
-                this.style.boxShadow = '0 0 15px rgba(228, 48, 33, 0.7)';
-            } else if (this.classList.contains('events')) {
-                this.style.boxShadow = '0 0 15px rgba(237, 244, 80, 0.7)';
-            }
-        });
-
-        item.addEventListener('mouseleave', function() {
-            this.style.boxShadow = '';
-        });
-    });
-
-    // 6. Jouw originele tab functionaliteit (aangepast voor compatibiliteit)
+    // 5. Tab functionaliteit
     const tabButtons = document.querySelectorAll('.tab-button');
     if (tabButtons.length > 0) {
         tabButtons.forEach(button => {
             button.addEventListener('click', function() {
-                // Remove active class from all buttons
                 tabButtons.forEach(btn => btn.classList.remove('active'));
-
-                // Add active class to clicked button
                 this.classList.add('active');
-
                 const filter = this.getAttribute('data-tab');
-
-                // Filter items
                 programItems.forEach(item => {
-                    if (filter === 'all' || item.classList.contains(filter)) {
-                        item.style.display = 'flex';
-                    } else {
-                        item.style.display = 'none';
-                    }
+                    item.style.display = (filter === 'all' || item.classList.contains(filter)) ? 'flex' : 'none';
                 });
             });
         });
     }
 
-    // 7. Form submission handling (jouw originele code)
+    // 6. Form submission handling
     const forms = document.querySelectorAll('form');
     forms.forEach(form => {
         form.addEventListener('submit', function(e) {
@@ -148,6 +63,86 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Initialiseer filters
-    if (programItems.length > 0) filterPrograms();
+    // Helper functies
+    function initProgramFilters() {
+        const typeFilter = document.getElementById('type-filter');
+        const durationFilter = document.getElementById('duration-filter');
+        const searchFilter = document.getElementById('search-filter');
+        const resetFiltersBtn = document.getElementById('reset-filters');
+        const noResultsMessage = document.querySelector('.no-results');
+
+        function filterPrograms() {
+            const typeValue = typeFilter?.value || 'all';
+            const durationValue = durationFilter?.value || 'all';
+            const searchValue = searchFilter?.value.toLowerCase() || '';
+            let visibleItems = 0;
+
+            programItems.forEach(item => {
+                const itemType = item.classList.contains('trajecten') ? 'trajecten' :
+                    item.classList.contains('workshops') ? 'workshops' : 'events';
+                const itemDuration = item.getAttribute('data-duration') || '';
+                const itemSearchText = item.getAttribute('data-search')?.toLowerCase() || item.textContent.toLowerCase();
+
+                const shouldShow = (typeValue === 'all' || itemType === typeValue) &&
+                    (durationValue === 'all' || itemDuration === durationValue) &&
+                    (itemSearchText.includes(searchValue) || item.textContent.toLowerCase().includes(searchValue));
+
+                item.style.display = shouldShow ? 'flex' : 'none';
+                if (shouldShow) visibleItems++;
+            });
+
+            if (noResultsMessage) {
+                noResultsMessage.style.display = visibleItems === 0 ? 'block' : 'none';
+            }
+        }
+
+        if (typeFilter) typeFilter.addEventListener('change', filterPrograms);
+        if (durationFilter) durationFilter.addEventListener('change', filterPrograms);
+        if (searchFilter) searchFilter.addEventListener('input', filterPrograms);
+        if (resetFiltersBtn) {
+            resetFiltersBtn.addEventListener('click', () => {
+                if (typeFilter) typeFilter.value = 'all';
+                if (durationFilter) durationFilter.value = 'all';
+                if (searchFilter) searchFilter.value = '';
+                filterPrograms();
+            });
+        }
+
+        filterPrograms(); // Initial filter
+    }
+
+    function initNeonHoverEffects() {
+        programItems.forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                const color = this.classList.contains('trajecten') ? '7, 28, 234' :
+                    this.classList.contains('workshops') ? '228, 48, 33' : '237, 244, 80';
+                this.style.boxShadow = `0 0 15px rgba(${color}, 0.7)`;
+            });
+
+            item.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '';
+            });
+        });
+    }
+
+    function initScrollAnimations() {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                    if (entry.target.classList.contains('programma-item')) {
+                        const color = entry.target.classList.contains('trajecten') ? 'blue' :
+                            entry.target.classList.contains('workshops') ? 'red' : 'yellow';
+                        entry.target.style.animation = `neonPulse${color} 2s ease-out`;
+                    }
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.programma-item, .section-header').forEach(el => {
+            el.classList.add('animate-on-scroll');
+            observer.observe(el);
+        });
+    }
 });
+
