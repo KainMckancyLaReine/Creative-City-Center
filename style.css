@@ -1,23 +1,23 @@
 /* Base Styles */
 :root {
-    /* Aangepaste kleuren */
-    --primary-color: #071CEA;       /* Blauw: R:7 G:28 B:234 */
-    --secondary-color: #E43021;     /* Rood: R:224 G:48 B:33 */
-    --accent-color: #EDF450;        /* Geel: R:237 G:244 B:80 */
-    --dark-color: #333333;
-    --light-color: #f7f7f7;
-    --text-color: #333;
-    --text-light: #777;
-    --white: #ffffff;
-    --black: #000000;
-    --odft-color: #071CEA;         /* Blauw voor ODFT */
-    --workshops-color: #E43021;    /* Rood voor workshops */
-    --events-color: #EDF450;       /* Geel voor events */
+    /* Aangepaste themakleuren */
+    --primary-color: #071CEA;       /* Krachtig blauw */
+    --secondary-color: #E43021;     /* Fel rood */
+    --accent-color: #EDF450;        /* Helder geel */
+    --dark-color: #1a1a1a;          /* Donkergrijs */
+    --light-color: #2a2a2a;         /* Lichtgrijze elementen */
+    --text-color: #ffffff;          /* Witte tekst */
+    --text-light: #cccccc;          /* Lichtgrijze tekst */
+    --white: #000000;               /* Zwart */
+    --black: #000000;               /* Zwart */
+    --odft-color: #071CEA;          /* Blauw voor ODFT */
+    --workshops-color: #E43021;     /* Rood voor workshops */
+    --events-color: #EDF450;        /* Geel voor events */
     --font-primary: 'Poppins', sans-serif;
     --font-secondary: 'Montserrat', sans-serif;
     --transition: all 0.3s ease;
     --border-radius: 8px;
-    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 * {
@@ -34,7 +34,7 @@ body {
     font-family: var(--font-primary);
     color: var(--text-color);
     line-height: 1.6;
-    background-color: var(--white);
+    background-color: var(--black);
     overflow-x: hidden;
 }
 
@@ -43,10 +43,12 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 700;
     line-height: 1.2;
     margin-bottom: 1rem;
+    color: var(--text-color);
 }
 
 p {
     margin-bottom: 1rem;
+    color: var(--text-light);
 }
 
 a {
@@ -56,7 +58,7 @@ a {
 }
 
 a:hover {
-    color: var(--secondary-color);
+    color: var(--accent-color);
 }
 
 img {
@@ -80,7 +82,7 @@ ul {
     display: inline-block;
     padding: 0.8rem 1.8rem;
     background-color: var(--primary-color);
-    color: var(--white);
+    color: var(--text-color);
     border-radius: var(--border-radius);
     font-weight: 600;
     text-transform: uppercase;
@@ -94,9 +96,9 @@ ul {
 
 .cta-button:hover {
     background-color: var(--secondary-color);
-    color: var(--white);
+    color: var(--text-color);
     transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
 }
 
 .cta-button.secondary {
@@ -107,7 +109,7 @@ ul {
 
 .cta-button.secondary:hover {
     background-color: var(--primary-color);
-    color: var(--white);
+    color: var(--text-color);
 }
 
 .cta-button.small {
@@ -126,7 +128,7 @@ header {
     top: 0;
     left: 0;
     width: 100%;
-    background-color: var(--white);
+    background-color: var(--black);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     z-index: 1000;
     padding: 1rem 0;
@@ -135,7 +137,7 @@ header {
 
 header.scrolled {
     padding: 0.8rem 0;
-    background-color: rgba(255, 255, 255, 0.98);
+    background-color: rgba(0, 0, 0, 0.98);
 }
 
 .logo img {
@@ -161,14 +163,14 @@ nav {
 }
 
 .nav-links a {
-    color: var(--dark-color);
+    color: var(--text-color);
     font-weight: 600;
     position: relative;
     padding: 0.5rem 0;
 }
 
 .nav-links a:hover {
-    color: var(--primary-color);
+    color: var(--accent-color);
 }
 
 .nav-links a::after {
@@ -178,7 +180,7 @@ nav {
     left: 0;
     width: 0;
     height: 2px;
-    background-color: var(--primary-color);
+    background-color: var(--accent-color);
     transition: var(--transition);
 }
 
@@ -186,14 +188,13 @@ nav {
     width: 100%;
 }
 
-/* Grote Aanmelden knop in navbar */
 .nav-links .cta-button {
-    padding: 0.8rem 2rem; /* Grotere padding */
-    margin-left: 0.5rem;  /* Ruimte vanaf links */
-    background-color: var(--accent-color); /* Geel */
-    color: var(--dark-color); /* Donkere tekst */
+    padding: 0.8rem 2rem;
+    margin-left: 0.5rem;
+    background-color: var(--accent-color);
+    color: var(--black);
     border: 2px solid transparent;
-    font-size: 1rem; /* Iets grotere tekst */
+    font-size: 1rem;
 }
 
 .nav-links .cta-button:hover {
@@ -216,7 +217,7 @@ nav {
     display: block;
     width: 25px;
     height: 3px;
-    background-color: var(--dark-color);
+    background-color: var(--text-color);
     margin: 5px 0;
     transition: var(--transition);
 }
@@ -233,8 +234,8 @@ main {
     position: relative;
     height: 100vh;
     min-height: 600px;
-    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('images/hero-bg.jpg') center/cover no-repeat;
-    color: var(--white);
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('images/hero-bg.jpg') center/cover no-repeat;
+    color: var(--text-color);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -247,7 +248,7 @@ main {
     left: 0;
     width: 100%;
     height: 100px;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
     z-index: 1;
 }
 
@@ -268,6 +269,7 @@ main {
     font-size: 1.5rem;
     margin-bottom: 2.5rem;
     font-weight: 300;
+    color: var(--text-light);
 }
 
 .hero-buttons {
@@ -279,7 +281,7 @@ main {
 /* About Preview */
 .about-preview {
     padding: 5rem 0;
-    background-color: var(--white);
+    background-color: var(--black);
 }
 
 .section-header {
@@ -289,7 +291,7 @@ main {
 
 .section-header h2 {
     font-size: 2.5rem;
-    color: var(--dark-color);
+    color: var(--text-color);
 }
 
 .section-header p {
@@ -307,17 +309,18 @@ main {
 }
 
 .about-card {
-    background-color: var(--white);
+    background-color: var(--dark-color);
     border-radius: var(--border-radius);
     padding: 2rem;
     text-align: center;
     box-shadow: var(--box-shadow);
     transition: var(--transition);
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .about-card:hover {
     transform: translateY(-10px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
 }
 
 .card-icon {
@@ -335,7 +338,7 @@ main {
 /* Programma Highlight */
 .programma-highlight {
     padding: 5rem 0;
-    background-color: var(--light-color);
+    background-color: var(--black);
 }
 
 .programma-cards {
@@ -348,14 +351,86 @@ main {
     border-radius: var(--border-radius);
     overflow: hidden;
     box-shadow: var(--box-shadow);
-    transition: var(--transition);
+    transition: all 0.4s ease;
     position: relative;
     height: 300px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .programma-card:hover {
     transform: translateY(-10px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.programma-card.odft:hover {
+    box-shadow:
+            0 0 10px rgba(7, 28, 234, 0.8),
+            0 0 20px rgba(7, 28, 234, 0.6),
+            0 0 30px rgba(7, 28, 234, 0.4);
+    border-color: var(--primary-color);
+    animation: neonPulseBlue 1.5s infinite alternate;
+}
+
+.programma-card.workshops:hover {
+    box-shadow:
+            0 0 10px rgba(228, 48, 33, 0.8),
+            0 0 20px rgba(228, 48, 33, 0.6),
+            0 0 30px rgba(228, 48, 33, 0.4);
+    border-color: var(--secondary-color);
+    animation: neonPulseRed 1.5s infinite alternate;
+}
+
+.programma-card.events:hover {
+    box-shadow:
+            0 0 10px rgba(237, 244, 80, 0.8),
+            0 0 20px rgba(237, 244, 80, 0.6),
+            0 0 30px rgba(237, 244, 80, 0.4);
+    border-color: var(--accent-color);
+    animation: neonPulseYellow 1.5s infinite alternate;
+}
+
+@keyframes neonPulseBlue {
+    from {
+        box-shadow:
+                0 0 10px rgba(7, 28, 234, 0.8),
+                0 0 20px rgba(7, 28, 234, 0.6),
+                0 0 30px rgba(7, 28, 234, 0.4);
+    }
+    to {
+        box-shadow:
+                0 0 15px rgba(7, 28, 234, 0.9),
+                0 0 25px rgba(7, 28, 234, 0.7),
+                0 0 35px rgba(7, 28, 234, 0.5);
+    }
+}
+
+@keyframes neonPulseRed {
+    from {
+        box-shadow:
+                0 0 10px rgba(228, 48, 33, 0.8),
+                0 0 20px rgba(228, 48, 33, 0.6),
+                0 0 30px rgba(228, 48, 33, 0.4);
+    }
+    to {
+        box-shadow:
+                0 0 15px rgba(228, 48, 33, 0.9),
+                0 0 25px rgba(228, 48, 33, 0.7),
+                0 0 35px rgba(228, 48, 33, 0.5);
+    }
+}
+
+@keyframes neonPulseYellow {
+    from {
+        box-shadow:
+                0 0 10px rgba(237, 244, 80, 0.8),
+                0 0 20px rgba(237, 244, 80, 0.6),
+                0 0 30px rgba(237, 244, 80, 0.4);
+    }
+    to {
+        box-shadow:
+                0 0 15px rgba(237, 244, 80, 0.9),
+                0 0 25px rgba(237, 244, 80, 0.7),
+                0 0 35px rgba(237, 244, 80, 0.5);
+    }
 }
 
 .programma-card::before {
@@ -365,7 +440,7 @@ main {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent 50%);
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent 50%);
 }
 
 .card-content {
@@ -373,27 +448,27 @@ main {
     bottom: 0;
     left: 0;
     padding: 2rem;
-    color: var(--white);
+    color: var(--text-color);
     width: 100%;
     z-index: 1;
 }
 
 .programma-card.odft {
-    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('images/odft-bg.jpg') center/cover no-repeat;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/odft-bg.jpg') center/cover no-repeat;
 }
 
 .programma-card.workshops {
-    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('images/workshops-bg.jpg') center/cover no-repeat;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/workshops-bg.jpg') center/cover no-repeat;
 }
 
 .programma-card.events {
-    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('images/events-bg.jpg') center/cover no-repeat;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/events-bg.jpg') center/cover no-repeat;
 }
 
 /* Testimonials */
 .testimonials {
     padding: 5rem 0;
-    background-color: var(--white);
+    background-color: var(--black);
 }
 
 .testimonial-slider {
@@ -404,13 +479,16 @@ main {
 .testimonial {
     text-align: center;
     padding: 2rem;
+    background-color: var(--dark-color);
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .quote {
     font-size: 1.5rem;
     font-style: italic;
     margin-bottom: 1.5rem;
-    color: var(--dark-color);
+    color: var(--text-color);
     position: relative;
 }
 
@@ -424,14 +502,14 @@ main {
 
 .author {
     font-weight: 600;
-    color: var(--primary-color);
+    color: var(--accent-color);
 }
 
 /* CTA Section */
 .cta-section {
     padding: 5rem 0;
     background-color: var(--primary-color);
-    color: var(--white);
+    color: var(--text-color);
     text-align: center;
 }
 
@@ -446,6 +524,7 @@ main {
     max-width: 700px;
     margin-left: auto;
     margin-right: auto;
+    color: rgba(255, 255, 255, 0.9);
 }
 
 .cta-buttons {
@@ -455,25 +534,25 @@ main {
 }
 
 .cta-section .cta-button {
-    background-color: var(--white);
+    background-color: var(--text-color);
     color: var(--primary-color);
 }
 
 .cta-section .cta-button.secondary {
     background-color: transparent;
-    color: var(--white);
-    border-color: var(--white);
+    color: var(--text-color);
+    border-color: var(--text-color);
 }
 
 .cta-section .cta-button.secondary:hover {
-    background-color: var(--white);
+    background-color: var(--text-color);
     color: var(--primary-color);
 }
 
 /* Footer */
 footer {
-    background-color: var(--dark-color);
-    color: var(--white);
+    background-color: #111;
+    color: var(--text-color);
     padding: 4rem 0 2rem;
     position: relative;
     z-index: 1;
@@ -496,7 +575,7 @@ footer {
 .footer-contact h3 {
     font-size: 1.2rem;
     margin-bottom: 1.5rem;
-    color: var(--white);
+    color: var(--text-color);
 }
 
 .footer-links ul li {
@@ -530,12 +609,13 @@ footer {
     height: 40px;
     background-color: rgba(255, 255, 255, 0.1);
     border-radius: 50%;
-    color: var(--white);
+    color: var(--text-color);
     transition: var(--transition);
 }
 
 .social-links a:hover {
     background-color: var(--accent-color);
+    color: var(--black);
     transform: translateY(-3px);
 }
 
@@ -552,8 +632,8 @@ footer {
     position: relative;
     height: 50vh;
     min-height: 400px;
-    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('images/hero-bg.jpg') center/cover no-repeat;
-    color: var(--white);
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('images/hero-bg.jpg') center/cover no-repeat;
+    color: var(--text-color);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -584,7 +664,7 @@ footer {
         width: 80%;
         max-width: 300px;
         height: 100vh;
-        background-color: var(--white);
+        background-color: var(--dark-color);
         flex-direction: column;
         align-items: flex-start;
         padding: 5rem 2rem;
