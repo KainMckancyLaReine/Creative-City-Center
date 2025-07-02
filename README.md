@@ -6,34 +6,48 @@ Creative City Center (CCC) is een creatief platform en broedplaats in Almere, ge
 
 ## 🌐 Website-overzicht
 
-Deze website is gebouwd met **HTML**, **CSS** (`style.css`) en **JavaScript**. Het is een statische website die bezoekers informeert over CCC, het programma, de community en mogelijkheden tot aanmelding.
+De website is gebouwd met **HTML**, **CSS** (`style.css`), **JavaScript** en een **SQL-database**. Het is een interactieve webapplicatie waar bezoekers informatie vinden over CCC, het programma, de community én zich direct kunnen inschrijven.
 
-### 📄 Beschikbare pagina’s
+---
+
+## 📄 Pagina’s
 
 - **Home**  
-  Introductie tot Creative City Center en een overzicht van de belangrijkste onderdelen.
+  Introductie tot Creative City Center en overzicht van belangrijke onderdelen.
 
 - **Over CCC**  
-  Informatie over de missie, visie en doelen van CCC. Hier leggen we uit waarom CCC bestaat en wat we willen bereiken.
+  Uitleg over de missie, visie en het doel van CCC.
 
 - **Programma**  
-  Een overzicht van de lopende en aankomende trajecten, workshops en evenementen die CCC aanbiedt.
+  Een overzicht van actuele trajecten, workshops en events. Bezoekers kunnen gebruik maken van een **moderne filterfunctie** om te selecteren op:
+  - `Trajecten`
+  - `Workshops`
+  - `Events`
+
+  Elk item toont:
+  - **Duur:** bijv. 12 weken
+  - **Frequentie:** bijv. 2x per week
+  - **Voor wie:** Muzikanten, producers, performers (18-30 jaar)
+  - **Kosten:** bijv. Gratis
 
 - **Community**  
-  Verhalen, beelden of quotes van deelnemers. Een plek waar de CCC-community zichtbaar wordt.
+  Verhalen, ervaringen en beeldmateriaal van deelnemers.
 
 - **Aanmelden**  
-  Een formulier of uitleg voor jongeren die zich willen aanmelden voor het CCC-traject of contact willen opnemen.
+  Inschrijfformulier gekoppeld aan de database (SQL), zodat gebruikers zich direct kunnen registreren voor programma’s.
 
 ---
 
 ## 🧰 Technologieën
 
-De website is opgebouwd met de volgende technologieën:
+De site maakt gebruik van de volgende technologieën:
 
-- **HTML5** – Structuur van de pagina’s
+- **HTML5** – Paginastructuur
 - **CSS3** (`style.css`) – Styling en layout
-- **JavaScript** – Dynamische elementen of interacties
+- **JavaScript** – Interacties en filters
+- **SQL Database** – Voor het opslaan van:
+  - Programma-informatie (Trajecten / Workshops / Events)
+  - Inschrijvingen van gebruikers
 
 ---
 
@@ -43,8 +57,13 @@ De website is opgebouwd met de volgende technologieën:
 /
 ├── index.html               # Homepagina
 ├── over.html                # Over CCC
-├── programma.html           # Programma
-├── community.html           # Community
-├── aanmelden.html           # Aanmelden
-├── style.css                # Stijlen voor de hele site
-├── script.js                # (optioneel) JavaScript-bestand voor interactie
+├── programma.html           # Programma met filterfunctie
+├── community.html           # Communitypagina
+├── aanmelden.html           # Inschrijfformulier
+├── style.css                # Centrale styling
+├── script.js                # JavaScript voor filtering en interactie
+├── db/
+│   └── schema.sql           # SQL-bestanden voor database setup
+│   └── connect.php          # Databaseconnectie (indien van toepassing)
+├── data/
+│   └── programma.json       # (optioneel) JSON als tussenvorm voor import/export
