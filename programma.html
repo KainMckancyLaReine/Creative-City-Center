@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programma | Creative City Center</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+  <div class="container">
+    <a href="index.html" class="logo">
+      <img src="CCC3.png" alt="Creative City Center Logo">
+    </a>
+    <nav>
+      <button class="mobile-menu-toggle" aria-label="Menu toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="over-ons.html">Over CCC</a></li>
+        <li><a href="programma.html" class="active">Programma</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="aanmelden.html" class="cta-button">Aanmelden</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Onze Programma's</h1>
+      <p>Ontdek onze trajecten, workshops en events</p>
+    </div>
+    <div class="hero-overlay"></div>
+  </section>
+
+  <section class="programma-overview">
+    <div class="container">
+      <div class="programma-tabs">
+        <button class="tab-button active" data-tab="all">Alles</button>
+        <button class="tab-button" data-tab="trajecten">Trajecten</button>
+        <button class="tab-button" data-tab="workshops">Workshops</button>
+        <button class="tab-button" data-tab="events">Events</button>
+      </div>
+
+      <div class="programma-items">
+        <div class="programma-item trajecten" id="odft">
+          <div class="item-image">
+            <img src="images/odft-program.jpg" alt="ODFT Traject">
+          </div>
+          <div class="item-content">
+            <div class="item-header">
+              <h2>ODFT Traject</h2>
+              <span class="item-category">Talentontwikkeling</span>
+            </div>
+            <p>Ons vlaggenschip talentontwikkelingstraject voor muzikanten, producers en performers. Gedurende 12 weken werk je aan je skills, ontwikkel je je eigen sound en bereid je je voor op een professionele carrière in de muziek.</p>
+            <ul class="item-details">
+              <li><strong>Duur:</strong> 12 weken</li>
+              <li><strong>Frequentie:</strong> 2x per week</li>
+              <li><strong>Voor wie:</strong> Muzikanten, producers, performers (18-30 jaar)</li>
+              <li><strong>Kosten:</strong> Gratis</li>
+            </ul>
+            <div class="item-actions">
+              <a href="aanmelden.html" class="cta-button small">Aanmelden</a>
+              <a href="#" class="cta-button small secondary">Meer info</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="programma-item workshops">
+          <div class="item-image">
+            <img src="images/workshop-music.jpg" alt="Muziekproductie Workshop">
+          </div>
+          <div class="item-content">
+            <div class="item-header">
+              <h2>Muziekproductie Masterclass</h2>
+              <span class="item-category">Workshop</span>
+            </div>
+            <p>Leer de basis van muziekproductie in Ableton Live van professionele producers. Deze intensieve workshop is perfect voor beginners die hun eerste stappen willen zetten in muziekproductie.</p>
+            <ul class="item-details">
+              <li><strong>Duur:</strong> 1 dag</li>
+              <li><strong>Datum:</strong> Elke eerste zaterdag van de maand</li>
+              <li><strong>Voor wie:</strong> Beginners (16+ jaar)</li>
+              <li><strong>Kosten:</strong> Gratis</li>
+            </ul>
+            <div class="item-actions">
+              <a href="aanmelden.html" class="cta-button small">Aanmelden</a>
+              <a href="#" class="cta-button small secondary">Meer info</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="programma-item events">
+          <div class="item-image">
+            <img src="images/showcase-event.jpg" alt="CCC Showcase">
+          </div>
+          <div class="item-content">
+            <div class="item-header">
+              <h2>CCC Showcase</h2>
+              <span class="item-category">Event</span>
+            </div>
+            <p>Onze maandelijkse showcase waar talenten van CCC hun werk presenteren aan publiek en professionals uit de industrie. Een perfecte kans om je netwerk uit te breiden en podiumervaring op te doen.</p>
+            <ul class="item-details">
+              <li><strong>Datum:</strong> Elke laatste vrijdag van de maand</li>
+              <li><strong>Tijd:</strong> 19:00 - 22:00</li>
+              <li><strong>Locatie:</strong> CCC Studio, Almere</li>
+              <li><strong>Toegang:</strong> Gratis</li>
+            </ul>
+            <div class="item-actions">
+              <a href="aanmelden.html" class="cta-button small">Aanmelden</a>
+              <a href="#" class="cta-button small secondary">Meer info</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="programma-item workshops">
+          <div class="item-image">
+            <img src="images/branding-workshop.jpg" alt="Branding Workshop">
+          </div>
+          <div class="item-content">
+            <div class="item-header">
+              <h2>Personal Branding</h2>
+              <span class="item-category">Workshop</span>
+            </div>
+            <p>Hoe presenteer je jezelf als artiest? In deze workshop leer je alles over personal branding, social media strategie en het opbouwen van een fanbase.</p>
+            <ul class="item-details">
+              <li><strong>Duur:</strong> 2 dagen</li>
+              <li><strong>Datum:</strong> 15-16 november 2023</li>
+              <li><strong>Voor wie:</strong> Artiesten en creatieven</li>
+              <li><strong>Kosten:</strong> Gratis</li>
+            </ul>
+            <div class="item-actions">
+              <a href="aanmelden.html" class="cta-button small">Aanmelden</a>
+              <a href="#" class="cta-button small secondary">Meer info</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="programma-item trajecten">
+          <div class="item-image">
+            <img src="images/schrijverskamp.jpg" alt="Schrijverskamp">
+          </div>
+          <div class="item-content">
+            <div class="item-header">
+              <h2>Schrijverskamp</h2>
+              <span class="item-category">Traject</span>
+            </div>
+            <p>Een intensief songwriting traject waar je in een kleine groep werkt aan het schrijven en produceren van nieuwe nummers. Aan het einde van het traject nemen we een EP op met je beste werk.</p>
+            <ul class="item-details">
+              <li><strong>Duur:</strong> 8 weken</li>
+              <li><strong>Start:</strong> 10 januari 2024</li>
+              <li><strong>Voor wie:</strong> Songwriters (18-30 jaar)</li>
+              <li><strong>Kosten:</strong> Gratis</li>
+            </ul>
+            <div class="item-actions">
+              <a href="aanmelden.html" class="cta-button small">Aanmelden</a>
+              <a href="#" class="cta-button small secondary">Meer info</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <h2>Interesse in een programma?</h2>
+      <p>Meld je aan of neem contact op voor meer informatie</p>
+      <div class="cta-buttons">
+        <a href="aanmelden.html" class="cta-button">Aanmelden</a>
+        <a href="contact.html" class="cta-button secondary">Contact</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-logo">
+        <img src="cccf1.png" alt="Creative City Center Logo">
+      </div>
+      <div class="footer-links">
+        <h3>Menu</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="over-ons.html">Over CCC</a></li>
+          <li><a href="programma.html">Programma</a></li>
+          <li><a href="community.html">Community</a></li>
+          <li><a href="aanmelden.html">Aanmelden</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h3>Contact</h3>
+        <p>info@creativecitycenter.nl</p>
+        <p>Almere, Nederland</p>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram"><span>📸</span></a>
+          <a href="#" aria-label="TikTok"><span>🎵</span></a>
+          <a href="#" aria-label="YouTube"><span>▶️</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Creative City Center. Alle rechten voorbehouden.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
