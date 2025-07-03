@@ -152,7 +152,7 @@ header.scrolled .logo img {
 
 nav {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end; /* Dit verplaatst de nav-items naar rechts */
     align-items: center;
 }
 
