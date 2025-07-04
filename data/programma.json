@@ -1,0 +1,64 @@
+{
+  "programmas": [
+    {
+      "id": 1,
+      "titel": "Muziekproductie Basis",
+      "duur": {
+        "weken": 12,
+        "frequentie": "2x per week"
+      },
+      "voorWie": {
+        "doelgroep": ["Muzikanten", "Producers"],
+        "leeftijdsBereik": {
+          "min": 18,
+          "max": 30
+        }
+      },
+      "kosten": {
+        "bedrag": 0,
+        "isGratis": true
+      },
+      "beschrijving": "Een intensieve cursus voor beginnende muziekproducers"
+    },
+    {
+      "id": 2,
+      "titel": "Performance Workshop",
+      "duur": {
+        "weken": 8,
+        "frequentie": "1x per week"
+      },
+      "voorWie": {
+        "doelgroep": ["Performers"],
+        "leeftijdsBereik": {
+          "min": 18,
+          "max": 30
+        }
+      },
+      "kosten": {
+        "bedrag": 199.50,
+        "isGratis": false
+      },
+      "beschrijving": "Workshop gericht op podiumkunsten en performance"
+    },
+    {
+      "id": 3,
+      "titel": "Studio Techniek Advanced",
+      "duur": {
+        "weken": 16,
+        "frequentie": "2x per week"
+      },
+      "voorWie": {
+        "doelgroep": ["Producers", "Geluidstechnici"],
+        "leeftijdsBereik": {
+          "min": 18,
+          "max": 30
+        }
+      },
+      "kosten": {
+        "bedrag": 299.99,
+        "isGratis": false
+      },
+      "beschrijving": "Gevorderde studiotechniek en mixing"
+    }
+  ]
+}

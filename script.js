@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', function() {
+    // Voeg deze regel toe aan het begin van de DOMContentLoaded callback
+    initTypewriter();
     // 1. Mobile menu toggle
     const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
     const navLinks = document.querySelector('.nav-links');
@@ -143,5 +145,23 @@ document.addEventListener('DOMContentLoaded', function() {
             el.classList.add('animate-on-scroll');
             observer.observe(el);
         });
+    }
+
+    // Voeg deze functie toe binnen de DOMContentLoaded event listener
+    function initTypewriter() {
+        const text = "Gratis trajecten, workshops en events voor jongeren in muziek, performance en branding";
+        const typewriter = document.getElementById('typewriter');
+        let i = 0;
+        const speed = 50; // milliseconden per karakter
+
+        function type() {
+            if (i < text.length) {
+                typewriter.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(type, speed);
+            }
+        }
+
+        type();
     }
 });
